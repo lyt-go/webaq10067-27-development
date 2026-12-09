@@ -24,12 +24,14 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
     { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "请求编号": "WATE-0002", "资源路径": "/static/product-gallery.js", "耗时毫秒": 8200, "登记编号": "WATE-0002", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "长耗时脚本加载" },
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "请求编号": "WATE-0003", "资源路径": "/api/search/query", "耗时毫秒": 220, "登记编号": "WATE-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "搜索API调用" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "请求编号": "WATE-0004", "资源路径": "/static/font-roboto.woff2", "耗时毫秒": 450, "登记编号": "WATE-0004", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "字体资源加载" },
+    { "id": 5, "status": "已确认", "pending": false, "abnormal": false, "请求编号": "WATE-0005", "资源路径": "/profile.js", "耗时毫秒": 23, "登记编号": "WATE-0005", "负责人": "zhangsan", "生效版本": "1.3.0", "附注": "生产图册点击查看沿线剖面时动态导入的真实剖面脚本传输，394字节，关联凭证BVC-0001" },
   ],
   "scriptcost": [
     { "id": 1, "status": "草稿", "pending": true, "abnormal": false, "脚本路径": "/static/vendor.js", "解析耗时": 85, "执行耗时": 320, "登记编号": "SCRI-0001", "负责人": "zhangsan", "生效版本": "1.2.0", "附注": "基础库脚本" },
     { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "脚本路径": "/static/product-detail.js", "解析耗时": 240, "执行耗时": 1560, "登记编号": "SCRI-0002", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "详情页脚本耗时高" },
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "脚本路径": "/static/search.js", "解析耗时": 55, "执行耗时": 180, "登记编号": "SCRI-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "搜索页脚本已优化" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "脚本路径": "https://cdn.thirdparty.com/analytics.js", "解析耗时": 30, "执行耗时": 45, "登记编号": "SCRI-0004", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "三方统计脚本" },
+    { "id": 5, "status": "已确认", "pending": false, "abnormal": false, "脚本路径": "/profile.js", "解析耗时": 12, "执行耗时": 38, "登记编号": "SCRI-0005", "负责人": "lisi", "生效版本": "1.3.0", "附注": "北岭图册沿线剖面动态脚本；真实传输394字节，三段分片渲染，预算凭证BVC-0001" },
   ],
   "layout": [
     { "id": 1, "status": "草稿", "pending": true, "abnormal": false, "偏移分数": "0.02", "触发元素": ".header-banner", "记录时刻": "2025-11-20 09:30:05", "登记编号": "LAYO-0001", "负责人": "zhangsan", "生效版本": "1.2.0", "附注": "横幅轻微抖动" },
@@ -48,6 +50,7 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
     { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "资源路径": "/api/product/info", "缓存命中": "miss", "过期策略": "no-cache", "登记编号": "CACH-0002", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "商品API未缓存" },
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "资源路径": "/static/search.css", "缓存命中": "hit", "过期策略": "max-age=604800", "登记编号": "CACH-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "搜索CSS缓存一周" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "资源路径": "/static/logo.png", "缓存命中": "hit", "过期策略": "immutable", "登记编号": "CACH-0004", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "Logo永久缓存" },
+    { "id": 5, "status": "已确认", "pending": false, "abnormal": false, "资源路径": "/profile.js", "缓存命中": "miss", "过期策略": "no-cache", "登记编号": "CACH-0005", "负责人": "lisi", "生效版本": "1.3.0", "附注": "图册沿线剖面脚本首次真实传输为冷缓存未命中；凭证BVC-0001冻结当时缓存条件" },
   ],
   "prefetch": [
     { "id": 1, "status": "草稿", "pending": true, "abnormal": false, "目标路径": "/static/product-list.js", "预载策略": "prefetch", "触发时机": "viewport", "登记编号": "PREF-0001", "负责人": "zhangsan", "生效版本": "1.2.0", "附注": "列表页可见预取" },
@@ -96,12 +99,14 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
     { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "报告标题": "商品详情页性能专项", "覆盖版本": "1.2.1", "生成时刻": "2025-11-25", "登记编号": "REPO-0002", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "详情页异常分析" },
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "报告标题": "搜索功能性能优化报告", "覆盖版本": "1.3.0", "生成时刻": "2025-11-28", "登记编号": "REPO-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "搜索优化对比" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "报告标题": "静态页面性能基线报告", "覆盖版本": "1.3.0", "生成时刻": "2025-12-01", "登记编号": "REPO-0004", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "静态页基线建立" },
+    { "id": 5, "status": "已确认", "pending": false, "abnormal": false, "报告标题": "北岭图册沿线剖面性能报告", "覆盖版本": "1.3.0", "生成时刻": "2026-12-08", "登记编号": "REPO-0005", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "北岭步道三段路线图册交付；复核清单采用脚本预算凭证 BVC-0001，真实脚本 /profile.js 394 字节" },
   ],
   "baseline": [
     { "id": 1, "status": "草稿", "pending": true, "abnormal": false, "基线版本": "1.2.0", "测量指标": "FCP", "基线数值": "1500", "登记编号": "BASE-0001", "负责人": "zhangsan", "生效版本": "1.2.0", "附注": "FCP基线1500ms" },
     { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "基线版本": "1.2.1", "测量指标": "LCP", "基线数值": "6500", "登记编号": "BASE-0002", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "LCP过高需优化" },
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "基线版本": "1.3.0", "测量指标": "CLS", "基线数值": "0.05", "登记编号": "BASE-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "CLS基线合格" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "基线版本": "1.3.0", "测量指标": "TTI", "基线数值": "3200", "登记编号": "BASE-0004", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "TTI基线可优化空间" },
+    { "id": 5, "status": "已确认", "pending": false, "abnormal": false, "基线版本": "1.3.0", "测量指标": "沿线脚本预算回执", "基线数值": "512", "登记编号": "BASE-0005", "负责人": "lisi", "生效版本": "1.3.0", "附注": "北岭图册 /profile.js 脚本预算凭证 BVC-0001：真实 394 字节，SHA-256 f0170950…，预算 512B 可复算" },
   ],
   "compare": [
     { "id": 1, "status": "草稿", "pending": true, "abnormal": false, "基准剖面": "首页首屏性能剖面", "目标剖面": "商品详情页面试剖", "差异比率": "12.5", "登记编号": "COMP-0001", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "首页vs详情页" },

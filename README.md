@@ -61,6 +61,36 @@ npm run build
 | 性能基线 | `baseline` | 性能基线 | 基线版本、测量指标、基线数值 |
 | 对比分析 | `compare` | 对比分析 | 基准剖面、目标剖面、差异比率 |
 
+## 脚本预算凭证与报告复核清单（生产图册沿线场景）
+
+生产图册是独立于 Vue 工作台的原生页面 `frontend/desk.html`（导航「路线图册」或 `/desk.html`）：
+点击「查看沿线剖面」时 `desk.js` 动态导入真实剖面脚本 `profile.js`，渲染北坡（116–238 米）、
+山脊（238–351 米）、东谷（351–127 米）三段，并把本次真实传输（字节、ResourceTiming、缓存判定、
+渲染分片）写入 `localStorage` 键 `perf-profile-desk:atlas-transfer:v1`。
+
+工作台新增两条专用页面（侧边栏入口）：
+
+- `/voucher` 脚本预算凭证（`src/views/VoucherView.vue` + `src/domain/budget-ledger.ts` +
+  `src/data/ledger-store.ts`）：对 `/profile.js` 实际响应计算真实字节与同步 SHA-256，
+  生成可复算的规范化预算回执（`PERF-DESK::SCRIPT-BUDGET-RECEIPT::v1`），冻结当时缓存条件与三段分片；
+  支持「复算回执」「联网复算真实脚本」。开发服务器通过 `vite.config.ts` 中的
+  `rawAtlasProfileScript` 中间件按磁盘原样传输 `profile.js`（394 字节），避免 dev 转换追加
+  sourcemap 后回执口径漂移。
+- `/review` 报告复核清单（`src/views/ReviewView.vue`），同时在 `/report` 页面内嵌
+  `src/components/ReportChecklistPanel.vue`：批准动作落到清单，批准时把复查人实际采用的凭证
+  **按值冻结为 AdoptionSnapshot**（字节、摘要、预算、条件、分片、回执校验和）；
+  凭旧批准可发起浏览器重跑（RUN/APL），管理员调整同一生产发布预算只会追加新凭证版本
+  （BVC-#### vN，含 `continue-old` / `stop-reapply` 在途效力），绝不改写旧凭证与已交付报告快照。
+  重开原申请（`/review?run=RUN-0001`）按最新预算条件输出裁定：
+  「仍可按曾获准的值继续」或「新的批准要求原复跑停下重新申请」，后者可一键按新凭证重新申请。
+  不同条件下的三段实测只追加为 MeasureEvidence（EV-####），可在证据表独立查回，不回写原确认。
+
+台账持久化在独立键 `perf-profile-desk:budget-ledger:v1`，首次打开播种完整复核现场
+（REPO-0005 / BVC-0001 旧批准 512B / CHK-0001 已批准快照 / RUN-0001 / BVC-0002 调整为 256B
+并要求 stop-reapply / EV-0001、EV-0002）；「重置凭证台账」可恢复。
+浏览器内也可通过 `window.__PERF_BUDGET_LEDGER__` 调用 `getLedger`、`approveChecklist`、
+`adjustBudget`、`launchRerun`、`addEvidence`、`reapplyRerun`、`captureScript` 等桥接方法。
+
 ## 约定
 
 - 所有模块共享 `frontend/src/views/WorkbenchView.vue|tsx`，读写统一走
